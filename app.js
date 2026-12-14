@@ -2327,7 +2327,7 @@ function Host(forcedCode) {
     return '<div class="queue">' +
       S.buzzOrder.map(function (id, n) {
         var t = team(id);
-        return '<div class="qchip' + (n === 0 ? ' first' : '') + '" style="background:' + t.color + '">' +
+        return '<div class="qchip' + (n === 0 ? ' first' : '') + '" style="--tc:' + t.color + '">' +
           '<span class="ord">#' + (n + 1) + '</span>' + esc(t.name) + '</div>';
       }).join('') +
       S.lockedOut.map(function (id) { return '<div class="lockchip">' + esc(team(id).name) + '</div>'; }).join('') +

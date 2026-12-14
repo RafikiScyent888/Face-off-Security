@@ -37,6 +37,29 @@ body.captioned main{padding-bottom:74px}
   main{flex-direction:column} .phones{flex:0 0 420px}
 }
 </style>
+<style id="aaa-contrast">
+/* AAA contrast (14 December 2026): nothing faded, the gold lighter (bold gold on the header 7:1), the mark solid gold (its orange
+   end put the dark lettering at 4.35:1). The program footer sits under the panels; under 1150px wide the page scrolls instead of
+   cutting the panels off, and on a phone they stack. */
+:root{--royal-yellow:#fde047;--yellow:#fde047}
+body *,body *::before,body *::after{opacity:1 !important}
+.mark{background:var(--royal-yellow)}
+#cwp-footer{margin:0}
+@media (max-width:1150px){
+  body{height:auto;min-height:100vh;overflow:auto}
+  main{flex:none} #hostpane{flex:none;height:82vh} .phones{flex:none;height:82vh}
+}
+@media (max-width:700px){
+  .steps{margin-left:0;text-align:left}
+  .phones{flex-direction:column;height:auto} .phones .pane{flex:none;height:82vh}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;text-transform:none;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center;letter-spacing:normal;text-transform:none}
+@media print{#cwp-footer{background:#fff;color:#111;border-top-color:#111}#cwp-footer p{color:#111}}
+</style>
 </head>
 <body>
 <header>
@@ -65,5 +88,6 @@ body.captioned main{padding-bottom:74px}
     </div>
   </div>
 </main>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 </body>
 </html>

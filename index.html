@@ -448,10 +448,65 @@ label.fld{display:block;font-size:12px;letter-spacing:.09em;text-transform:upper
 }
 @media print{body{background:#fff;color:#000}}
 </style>
+<style id="aaa-contrast">
+/* AAA contrast (14 December 2026). The students' sight is a medical accommodation: every text run 7:1 on painted pixels, 4.5:1 for
+   large text (24px, or 18.66px bold). Measured by playing whole games on a stand-in for the live room service. Same hues throughout:
+   - the page's blue is deeper (white on its light end was 6.85:1, and 5-6:1 under a card or button);
+   - the gold is lighter (point values were 3.6-4.4:1 on the board, the standings 4.3-5.1:1);
+   - green, red, orange, purple and the two class colours are deeper wherever lettering sits on them, and the timer, the answer box
+     and the warning edges use the bright shades, so a line still shows on navy;
+   - nothing is faded: every quieter line is solid lettering, told apart by its size, capitals and spacing. A state that was shown
+     by fading (eliminated, out, bye, full, taken, not available, disabled) keeps its words and gains a dashed edge. */
+:root{--royal-blue:#172f73;--royal-blue-light:#1b3068;--royal-yellow:#fde047;--royal-green:#14532d;--royal-red:#991b1b;
+  --royal-orange:#7c2d12;--royal-purple:#5b21b6;--clsA:#7c2d12;--clsB:#0c4a6e;--bright-green:#4ade80;--bright-red:#f87171}
+body *,body *::before,body *::after{opacity:1 !important}
+/* the score cards' +/- buttons still wait for the pointer, and now for the keyboard too */
+.scard .adj{opacity:0 !important}
+.scard:hover .adj,.scard:focus-within .adj{opacity:1 !important}
+input::placeholder,textarea::placeholder{color:#e2e8f4}
+/* a button's white wash thinner: inside a card, white lettering on the old one was 6.96:1 */
+.btn{background:rgba(255,255,255,.09)}
+/* hover darkens with an outline: the white wash it replaces put white lettering at 5.6:1 */
+.btn:not(.primary):not(.good):not(.bad):not(:disabled):hover{background:rgba(6,12,34,.35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.btn:disabled,.btn:disabled:hover{opacity:1;background:#cbd5e1;color:#0b1220;border:2px dashed #475569;cursor:not-allowed;filter:none;box-shadow:none;transform:none}
+/* the logo mark: solid gold (dark lettering 13:1; the old orange end was 4.35:1) */
+.brand .mark{background:var(--royal-yellow)}
+/* the big titles were white-to-gold lettering clipped from a gradient: now solid gold */
+.launch h1,.lighthead{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--royal-yellow);-webkit-text-fill-color:currentColor}
+.bcat{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05))}
+.buzz{background:radial-gradient(circle at 50% 32%,#c81e1e,#991b1b 62%,#7f1d1d)}
+.buzz.mine{background:radial-gradient(circle at 50% 32%,#14532d,#0f3d22 62%,#052e16);color:#fff}
+.buzz:disabled{background:rgba(255,255,255,.08);color:#e5e9f5;border:2px dashed rgba(255,255,255,.6)}
+.scard.dead{filter:none;border-style:dashed;background:rgba(0,0,0,.25)}
+.phead.dead,.dscard.bye,.lockchip{border-style:dashed}
+.slot:disabled{border-style:dashed;background:rgba(0,0,0,.25)}
+.stylepick.off{border-style:dashed;background:rgba(0,0,0,.2)}
+/* a colour another team has taken: a dashed white edge and a cross on its own dark disc, readable on all sixteen colours */
+.sw:disabled{border:2px dashed #fff}
+.sw .swx{inset:7px;border-radius:7px;background:rgba(6,12,34,.8);color:#fff;font-size:16px;text-shadow:none}
+/* the buzz queue: the team's colour is a thick edge, the name sits on dark (white on Gold was 2:1) */
+.qchip{background:rgba(6,12,34,.55);border-color:var(--tc,var(--line));box-shadow:inset 7px 0 0 var(--tc,transparent);padding-left:19px}
+.qchip.first{border-color:var(--royal-yellow);box-shadow:inset 7px 0 0 var(--tc,transparent),0 0 22px rgba(234,179,8,.55)}
+.ring .fg,.tbar i{stroke:var(--bright-green);background:var(--bright-green)}
+.ring.warn .fg,.tbar.warn i{stroke:var(--royal-yellow);background:var(--royal-yellow)}
+.ring.crit .fg,.tbar.crit i{stroke:var(--bright-red);background:var(--bright-red)}
+.abox,.mode-pill.live{border-color:var(--bright-green)}
+.rankrow.doomed{border-color:var(--bright-red)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+<style id="cwp-footer-style">
+/* the Cyber Warrior Program footer: its own navy band (white lettering 15:1) so it reads the same on light and dark pages */
+#cwp-footer{box-sizing:border-box;display:block;width:100%;flex:0 0 auto;grid-column:1/-1;align-self:stretch;margin:24px 0 0;padding:14px 16px;background:#0b1f3a;border-top:3px solid #5b4bb7;color:#f1f5f9;font:14px/1.55 Arial,"Segoe UI",sans-serif;text-align:center;letter-spacing:normal;word-spacing:normal;text-transform:none;position:relative;z-index:1}
+#cwp-footer p{margin:0 auto;max-width:760px;padding:0;color:#f1f5f9;font:inherit;text-align:center;letter-spacing:normal;text-transform:none}
+@media print{#cwp-footer{background:#fff;color:#111;border-top-color:#111}#cwp-footer p{color:#111}}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="flash-host"></div>
+<footer id="cwp-footer"><p>Cyber Warrior Program &mdash; built by an instructor, for students, to make certification study more interactive. For educational purposes only. Not affiliated with, endorsed by, or sponsored by CompTIA&reg;. All trademarks belong to their respective owners.</p></footer>
 
 <script src="questions-security.js?v=7"></script>
 <script src="acronyms-security.js?v=7"></script>
